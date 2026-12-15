@@ -1,0 +1,15 @@
+@AccessControl.authorizationCheck: #CHECK
+@EndUserText.label: 'Change log entry'
+define view entity ZI_MatPriceLog
+  as select from zmat_price_log
+{
+  key log_uuid   as LogUuid,
+      price_uuid as PriceUuid,
+      material   as Material,
+      plant      as Plant,
+      action     as Action,
+      details    as Details,
+      app_user   as AppUser,
+      changed_by as ChangedBy,
+      changed_at as ChangedAt
+}

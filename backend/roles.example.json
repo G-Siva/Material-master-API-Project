@@ -1,0 +1,8 @@
+{
+  "_help": "Email (lower case) -> role and plants. role: editor (view, create, edit, delete) or viewer (view only). plants: list of plant codes, or [\"*\"] for all. Anyone not listed cannot use the app, even with a company Google account. Changes apply on the user's next click; no restart needed.",
+  "users": {
+    "r.mehta@yourcompany.com": { "role": "editor", "plants": ["1010", "1020"] },
+    "k.rao@yourcompany.com":   { "role": "editor", "plants": ["*"] },
+    "a.iyer@yourcompany.com":  { "role": "viewer", "plants": ["1010"] }
+  }
+}

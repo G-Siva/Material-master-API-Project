@@ -1,0 +1,41 @@
+managed with additional save implementation in class zbp_i_matprice unique;
+strict ( 2 );
+
+define behavior for ZI_MatPrice alias MatPrice
+persistent table zmat_price
+lock master
+authorization master ( global )
+etag master LocalLastChangedAt
+{
+  create;
+  update;
+  delete;
+
+  field ( numbering : managed, readonly ) PriceUuid;
+  field ( readonly ) CreatedBy, CreatedAt, LastChangedBy, LastChangedAt, LocalLastChangedAt;
+  field ( mandatory : create, readonly : update ) Material, Plant;
+  field ( mandatory ) Description, Price, Currency, ValidFrom, AppUser;
+
+  validation validateRequired on save { create; update; }
+  validation validatePrice    on save { create; field Price; }
+  validation validatePlant    on save { create; field Plant; }
+  validation validateCurrency on save { create; field Currency; }
+  validation validateUnique   on save { create; field Material, Plant; }
+
+  mapping for zmat_price
+  {
+    PriceUuid          = price_uuid;
+    Material           = material;
+    Plant              = plant;
+    Description        = description;
+    Price              = price;
+    Currency           = currency;
+    ValidFrom          = valid_from;
+    AppUser            = app_user;
+    CreatedBy          = created_by;
+    CreatedAt          = created_at;
+    LastChangedBy      = last_changed_by;
+    LastChangedAt      = last_changed_at;
+    LocalLastChangedAt = local_last_changed_at;
+  }
+}

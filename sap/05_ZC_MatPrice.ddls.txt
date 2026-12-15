@@ -1,0 +1,20 @@
+@AccessControl.authorizationCheck: #CHECK
+@EndUserText.label: 'Material price (API projection)'
+define root view entity ZC_MatPrice
+  provider contract transactional_query
+  as projection on ZI_MatPrice
+{
+  key PriceUuid,
+      Material,
+      Plant,
+      Description,
+      Price,
+      Currency,
+      ValidFrom,
+      AppUser,
+      CreatedBy,
+      CreatedAt,
+      LastChangedBy,
+      LastChangedAt,
+      LocalLastChangedAt
+}

@@ -1,0 +1,24 @@
+AUTHORISATION SET-UP (SAP side)
+================================
+
+1. Authorization field ZWERKS
+   ADT: New > Other ABAP Repository Object > Others > Authorization Field
+   Name: ZWERKS   Data element: WERKS_D   Check table: T001W
+
+2. Authorization object ZMATPRICE
+   ADT: New > Other ABAP Repository Object > Others > Authorization Object
+   Fields: ACTVT, ZWERKS
+   Permitted activities: 01 Create, 02 Change, 03 Display, 06 Delete
+
+3. PFCG role Z_MATPRICE_API (for the web app's technical user)
+   Menu tab: Insert > Authorization Default >
+             "SAP Gateway OData V4 Backend Service Group and Assignments"
+             > pick the service group of ZAPI_MATPRICE_O4
+             -> this adds S_SERVICE for the API
+   Authorizations tab:
+             ZMATPRICE   ACTVT 01, 02, 03, 06   ZWERKS *
+   Generate the profile.
+
+   The technical user gets all plants (*). Per-user plant limits are
+   enforced by the web app (roles.json), and every change is stamped with
+   the real person's email in AppUser.

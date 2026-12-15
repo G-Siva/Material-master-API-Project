@@ -1,0 +1,21 @@
+TECHNICAL USER FOR THE WEB APP (Basis)
+======================================
+1. SU01 > create user ZMATPRICE_API
+   User type: System (B)   - cannot log on to SAP GUI, password never expires
+   Roles: Z_MATPRICE_API only. No other roles, no SAP_ALL, no developer access.
+
+2. Authentication, pick one:
+   a) Strong password (32+ random characters) stored only in the web app's
+      secret store. Simplest.
+   b) Recommended: X.509 client certificate. Create a certificate for
+      ZMATPRICE_API, map it in CERTRULE (or table VUSREXTID), and give the
+      web app the certificate + private key. No password exists at all.
+
+3. Network: allow HTTPS (port 443 / 44300) from the web app server's IP to
+   the S/4 host or Web Dispatcher. Nothing else needs to be opened.
+   With RISE Private Cloud this goes through your VPN / private link;
+   SAP ECS opens it on request.
+
+4. Logging: SM20 (security audit log) will show ZMATPRICE_API for API calls.
+   The real person is in ZMAT_PRICE-APP_USER, ZMAT_PRICE_LOG-APP_USER and
+   the web app's own audit log.

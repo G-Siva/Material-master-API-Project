@@ -1,0 +1,25 @@
+{
+  "name": "zmatprice-backend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Secure backend between the web app and SAP S/4HANA (ZMAT_PRICE)",
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --env-file=.env.local-dev --watch src/server.js",
+    "mock-sap": "node dev/mock-sap.js"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.0",
+    "express-session": "^1.19.0",
+    "helmet": "^9.0.0",
+    "jose": "^6.3.0",
+    "memorystore": "^1.6.8",
+    "undici": "^8.14.0",
+    "zod": "^4.6.0"
+  }
+}

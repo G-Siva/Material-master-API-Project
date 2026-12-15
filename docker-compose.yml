@@ -1,0 +1,28 @@
+# Production-style run on any server with Docker:
+#   1. cp backend/.env.example backend/.env   and fill it in
+#   2. cp backend/roles.example.json backend/roles.json   and list your users
+#   3. docker compose up -d --build
+# Put an HTTPS reverse proxy / load balancer (nginx, Azure App Gateway, AWS ALB...)
+# in front of port 8080. Never expose the app over plain HTTP.
+services:
+  web:
+    build: .
+    restart: unless-stopped
+    env_file: backend/.env
+    environment:
+      ROLES_FILE: /app/config/roles.json
+      AUDIT_LOG_FILE: /app/audit/audit.log
+    volumes:
+      - ./backend/roles.json:/app/config/roles.json:ro
+      - audit:/app/audit
+    ports:
+      - "127.0.0.1:8080:8080"
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+volumes:
+  audit:

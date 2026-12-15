@@ -1,0 +1,5 @@
+@EndUserText.label: 'Material price API for the web app'
+define service ZAPI_MATPRICE {
+  expose ZC_MatPrice    as MatPrice;
+  expose ZI_MatPriceLog as MatPriceLog;
+}

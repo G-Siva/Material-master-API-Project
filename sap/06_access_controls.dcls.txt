@@ -1,0 +1,24 @@
+// ===== Access control ZI_MatPrice (create as: Access Control, name ZI_MATPRICE) =====
+// Users only see rows for plants they are authorised for (auth object ZMATPRICE, activity 03 = display).
+@EndUserText.label: 'Access control for ZI_MatPrice'
+@MappingRole: true
+define role ZI_MATPRICE {
+  grant select on ZI_MatPrice
+    where ( Plant ) = aspect pfcg_auth( ZMATPRICE, ZWERKS, ACTVT = '03' );
+}
+
+// ===== Access control ZC_MatPrice (name ZC_MATPRICE) =====
+@EndUserText.label: 'Access control for ZC_MatPrice'
+@MappingRole: true
+define role ZC_MATPRICE {
+  grant select on ZC_MatPrice
+    where inheriting conditions from entity ZI_MatPrice;
+}
+
+// ===== Access control ZI_MatPriceLog (name ZI_MATPRICELOG) =====
+@EndUserText.label: 'Access control for ZI_MatPriceLog'
+@MappingRole: true
+define role ZI_MATPRICELOG {
+  grant select on ZI_MatPriceLog
+    where ( Plant ) = aspect pfcg_auth( ZMATPRICE, ZWERKS, ACTVT = '03' );
+}

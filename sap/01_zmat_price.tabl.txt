@@ -1,0 +1,22 @@
+@EndUserText.label : 'Material price list'
+@AbapCatalog.enhancement.category : #NOT_EXTENSIBLE
+@AbapCatalog.tableCategory : #TRANSPARENT
+@AbapCatalog.deliveryClass : #A
+@AbapCatalog.dataMaintenance : #RESTRICTED
+define table zmat_price {
+  key client            : abap.clnt not null;
+  key price_uuid        : sysuuid_x16 not null;
+  material              : abap.char(40);
+  plant                 : abap.char(4);
+  description           : abap.char(60);
+  @Semantics.amount.currencyCode : 'zmat_price.currency'
+  price                 : abap.curr(15,2);
+  currency              : abap.cuky(5);
+  valid_from            : abap.dats;
+  app_user              : abap.char(120);
+  created_by            : abp_creation_user;
+  created_at            : abp_creation_tstmpl;
+  last_changed_by       : abp_lastchange_user;
+  last_changed_at       : abp_lastchange_tstmpl;
+  local_last_changed_at : abp_locinst_lastchange_tstmpl;
+}

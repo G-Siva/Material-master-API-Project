@@ -1,0 +1,18 @@
+node_modules/
+backend/public/
+backend/audit/
+*.log
+
+# Secrets and per-installation settings: never commit
+.env
+.env.*
+!.env.example
+!backend/.env.local-dev
+roles.json
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Local tool settings
+.claude/settings.local.json

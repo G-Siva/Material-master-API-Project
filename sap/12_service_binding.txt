@@ -1,0 +1,15 @@
+SERVICE BINDING
+===============
+ADT: right-click service definition ZAPI_MATPRICE > New Service Binding
+  Name:         ZAPI_MATPRICE_O4
+  Binding type: OData V4 - Web API
+Activate, then click "Publish".
+
+Service URL used by the web app (SAP_SERVICE_PATH):
+  /sap/opu/odata4/sap/zapi_matprice_o4/srvd_a2x/sap/zapi_matprice/0001
+
+If Publish is greyed out or fails, ask Basis to publish the service group
+in transaction /IWFND/V4_ADMIN (system alias LOCAL).
+
+Quick test in a browser (logged in to SAP):
+  https://<s4-host>/sap/opu/odata4/sap/zapi_matprice_o4/srvd_a2x/sap/zapi_matprice/0001/MatPrice?sap-client=100

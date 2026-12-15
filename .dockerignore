@@ -1,0 +1,6 @@
+**/node_modules
+backend/public
+backend/.env
+backend/roles.json
+backend/audit
+**/*.log

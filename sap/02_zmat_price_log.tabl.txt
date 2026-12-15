@@ -1,0 +1,17 @@
+@EndUserText.label : 'Change log for ZMAT_PRICE'
+@AbapCatalog.enhancement.category : #NOT_EXTENSIBLE
+@AbapCatalog.tableCategory : #TRANSPARENT
+@AbapCatalog.deliveryClass : #A
+@AbapCatalog.dataMaintenance : #RESTRICTED
+define table zmat_price_log {
+  key client : abap.clnt not null;
+  key log_uuid : sysuuid_x16 not null;
+  price_uuid : sysuuid_x16;
+  material   : abap.char(40);
+  plant      : abap.char(4);
+  action     : abap.char(1);
+  details    : abap.char(255);
+  app_user   : abap.char(120);
+  changed_by : abp_lastchange_user;
+  changed_at : timestampl;
+}
